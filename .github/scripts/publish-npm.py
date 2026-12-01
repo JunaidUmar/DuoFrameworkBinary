@@ -28,6 +28,13 @@ BINARIES = {
     "Runtime/DuoLabz.Monetization.dll",
 }
 
+REMINDER_BINARIES = {
+    "Runtime/DuoLabz.Reminders.iOS.dll",
+    "Runtime/Plugins/Android/DuoLocalReminders.aar",
+    "Native~/iOS/device/libDuoLocalReminders.a",
+    "Native~/iOS/simulator/libDuoLocalReminders.a",
+}
+
 
 def archive_files(data, prefix=""):
     files = {}
@@ -51,11 +58,12 @@ def release_files(tag, version):
     for path in AUTOMATION:
         files.pop(path, None)
 
+    required = BINARIES | REMINDER_BINARIES if tuple(map(int, version.split("."))) >= (2, 10, 0) else BINARIES
     for name in files:
         path = PurePosixPath(name)
         if path.suffix == ".cs" and path.parts[0] == "Samples~":
             continue
-        if path.suffix not in {".md", ".meta", ".xml", ".json"} and name not in BINARIES:
+        if path.suffix not in {".md", ".meta", ".xml", ".json"} and name not in required:
             raise RuntimeError(f"Unexpected binary release file: {name}")
 
     metadata = json.loads(files["package.json"])
@@ -64,7 +72,7 @@ def release_files(tag, version):
               for name, contents in files.items() if name != "release-manifest.json"}
     if metadata["name"] != NAME or metadata["version"] != version or manifest["version"] != version:
         raise RuntimeError("Git tag, package name or release version mismatch")
-    if hashes != manifest["sha256"] or not BINARIES <= files.keys():
+    if hashes != manifest["sha256"] or not required <= files.keys():
         raise RuntimeError("Release files do not match the audited binary manifest")
     return files
 
