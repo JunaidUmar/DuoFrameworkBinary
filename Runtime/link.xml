@@ -1,4 +1,5 @@
 <linker>
+  <assembly fullname="DuoLabz.Reminders.iOS" ignoreIfMissing="1" preserve="all" />
   <assembly fullname="GameAnalyticsSDK" ignoreIfMissing="1">
     <type fullname="GameAnalyticsSDK.GameAnalytics" preserve="all" />
     <type fullname="GameAnalyticsSDK.GAProgressionStatus" preserve="all" />

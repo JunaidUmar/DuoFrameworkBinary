@@ -1,6 +1,6 @@
 # Duo Monetization — binary package
 
-Binary **2.9.0** supports **Unity 2022.3 LTS and later**. This release adds opt-in DuoPulse ad configuration. The Android staging candidate was exercised on a phone, and its configuration fetch was verified in Unity. iOS device acceptance is pending.
+Binary **2.10.0** supports **Unity 2022.3 LTS and later**. It adds dashboard-managed daily and after-leaving local reminders on Android and iOS. Both default to off. The framework includes native build setup and requests permission when a reminder is enabled. Physical Android and iPhone checks of permission prompts and notification delivery are pending.
 
 ## SDK installation and cleanup
 
