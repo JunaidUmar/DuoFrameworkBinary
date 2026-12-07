@@ -1,6 +1,6 @@
 # Duo Monetization — binary package
 
-Binary **2.11.0** supports **Unity 2022.3 LTS and later**. It adds optional Firebase App Check for DuoPulse Production telemetry and progression uploads. Install it in **Manage SDKs**, then set up Google Play Integrity for Android and Apple App Attest for iOS. In DuoPulse, start with **Monitor** and verify real store builds before requiring proof. [Firebase App Check setup](https://firebase.google.com/docs/app-check/unity/default-providers)
+Binary **2.11.1** supports **Unity 2022.3 LTS and later**. It adds optional Firebase App Check for DuoPulse Production telemetry and progression uploads. Install it in **Manage SDKs**, then set up Google Play Integrity for Android and Apple App Attest for iOS. In DuoPulse, start with **Monitor** and verify real store builds before requiring proof. [Firebase App Check setup](https://firebase.google.com/docs/app-check/unity/default-providers)
 
 ## SDK installation and cleanup
 
@@ -49,15 +49,13 @@ Set the Android package name or iOS bundle ID under Unity Player Settings. Selec
 
 ## Optional progression and funnels
 
-Enable **Progression Enabled** in Duo settings and select its server/Firebase/GameAnalytics destinations. It is disabled by default, preserving existing games. The existing standard telemetry endpoint resolves `/api/v1/progression/events`; use the same per-application credential.
+New Duo settings enable progression and its DuoPulse, Firebase Analytics, and GameAnalytics destinations. Existing settings retain their saved choices. Level events still require game calls and the configured collection permission. The existing standard telemetry endpoint resolves `/api/v1/progression/events`; use the same per-application credential.
 
 For GameAnalytics, install the optional [official SDK](https://docs.gameanalytics.com/event-tracking-and-integrations/sdks-and-collection-api/game-engine-sdks/unity/) from **Manage SDKs**. With **8.3.0** installed, **Connect to DuoPulse** copies the saved Game Key and Secret Key for the selected platform into GameAnalytics settings when the server supports key sync. Run the sync for each platform you ship. You can also enter the keys in GameAnalytics settings. Remove other initialization and duplicate progression calls. Duo initializes GameAnalytics once collection is allowed. Run **Create or Repair Setup** after upgrading to generate the game's updated preservation file for IL2CPP.
 
 ```csharp
 using DuoLabz.Monetization;
 
-// Apply the game's analytics privacy decision after bootstrap initialization.
-DuoProgression.SetCollectionAllowed(analyticsAllowed);
 DuoProgression.Start("level_001");
 DuoProgression.Complete("level_001", score: 0);
 
@@ -69,7 +67,7 @@ Use exactly the same path for an attempt's start/outcome. Call on the Unity main
 
 Each newly recorded progression event writes a Unity Console/Android Logcat line, including in non-development builds: `[Duo Progression] Recorded locally | start | level_001 | environment=development`. Filter for `[Duo Progression]` to check call timing. This confirms local queue acceptance, not Firebase/GameAnalytics/server receipt. Duplicate Starts and events blocked by collection permission do not log as recorded. Player identifiers, credentials and free-text failure details are not logged; keep level names free of personal data.
 
-Progression Requires Consent defaults on: no collection/replay before `SetCollectionAllowed(true)`. This is separate from ad consent and does not control Firebase automatic events or code outside Duo. Configure the game's privacy disclosures and applicable SDK controls. Automatic development/staging progression goes only to Duo unless the corresponding vendor QA option is explicitly enabled **with separate QA projects/games**.
+**Progression Requires Consent** defaults off for new settings. If you enable it, call DuoProgression.SetCollectionAllowed(true) after the game allows collection. Earlier events are discarded. This is separate from ad consent and does not control Firebase automatic events or code outside Duo. Configure the game's privacy disclosures and applicable SDK controls. Automatic development/staging progression goes only to Duo unless the corresponding vendor QA option is explicitly enabled **with separate QA projects/games**.
 
 The app/environment-specific random Duo reference persists across sessions; clearing app data/reinstall may reset it, subject to OS backups. No device registration or advertising identifier is used for Duo. `SetCollectionAllowed(false)` clears unsent progression. `ResetLocalIdentity()` does not delete historical data. `RequestServerDataDeletion(callback)` requests Duo erasure, stops collection, and rotates the reference on success; retry failures before resetting it. Vendor history requires vendor-specific deletion.
 
@@ -97,7 +95,7 @@ Use development/test-ad builds for QA. Check consent allow/deny, all ad formats,
 
 Change the Git URL tag to an approved newer version in Package Manager or `Packages/manifest.json`. Release tags are immutable. SDK compatibility is listed for each release; do not silently upgrade third-party SDKs beyond the validated version set.
 
-Crashlytics is available as an optional SDK in Manage SDKs and matches the installed Firebase release. New settings prefill the Duo telemetry URL; Create or Repair Setup fills a blank URL while preserving custom URLs. Progression derives its route from telemetry; existing custom overrides are preserved and hidden from normal editing. Verify Crashlytics reporting with a device test crash and platform symbol setup.
+Manage SDKs selects GameAnalytics and Firebase Crashlytics by default. Crashlytics matches the installed Firebase release and follows the game’s Firebase collection settings. New settings prefill the Duo telemetry URL; Create or Repair Setup fills a blank URL while preserving custom URLs. Progression derives its route from telemetry; existing custom overrides are preserved and hidden from normal editing. Verify Crashlytics reporting with a device test crash and platform symbol setup.
 
 ## DuoPulse integration checklist
 
