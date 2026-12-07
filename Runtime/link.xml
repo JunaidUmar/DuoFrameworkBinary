@@ -1,4 +1,5 @@
 <linker>
+  <assembly fullname="Firebase.AppCheck" ignoreIfMissing="1" preserve="all" />
   <assembly fullname="DuoLabz.Reminders.iOS" ignoreIfMissing="1" preserve="all" />
   <assembly fullname="GameAnalyticsSDK" ignoreIfMissing="1">
     <type fullname="GameAnalyticsSDK.GameAnalytics" preserve="all" />

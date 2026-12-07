@@ -1,6 +1,6 @@
 # Duo Monetization — binary package
 
-Binary **2.10.0** supports **Unity 2022.3 LTS and later**. It adds dashboard-managed daily and after-leaving local reminders on Android and iOS. Both default to off. The framework includes native build setup and requests permission when a reminder is enabled. Physical Android and iPhone checks of permission prompts and notification delivery are pending.
+Binary **2.11.0** supports **Unity 2022.3 LTS and later**. It adds optional Firebase App Check for DuoPulse Production telemetry and progression uploads. Install it in **Manage SDKs**, then set up Google Play Integrity for Android and Apple App Attest for iOS. In DuoPulse, start with **Monitor** and verify real store builds before requiring proof. [Firebase App Check setup](https://firebase.google.com/docs/app-check/unity/default-providers)
 
 ## SDK installation and cleanup
 
