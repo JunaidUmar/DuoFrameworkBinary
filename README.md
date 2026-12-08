@@ -1,6 +1,8 @@
 # Duo Monetization — binary package
 
-Binary **2.11.1** supports **Unity 2022.3 LTS and later**. It adds optional Firebase App Check for DuoPulse Production telemetry and progression uploads. Install it in **Manage SDKs**, then set up Google Play Integrity for Android and Apple App Attest for iOS. In DuoPulse, start with **Monitor** and verify real store builds before requiring proof. [Firebase App Check setup](https://firebase.google.com/docs/app-check/unity/default-providers)
+Binary **2.12.0** supports **Unity 2022.3 LTS and later**. It adds the browser-approved automated setup command used by the per-game DuoPulse Markdown guide.
+
+Firebase App Check is optional for DuoPulse Production telemetry and progression uploads. Install it in **Manage SDKs**, then set up Google Play Integrity for Android and Apple App Attest for iOS. In DuoPulse, start with **Monitor** and verify real store builds before requiring proof. [Firebase App Check setup](https://firebase.google.com/docs/app-check/unity/default-providers)
 
 ## SDK installation and cleanup
 
