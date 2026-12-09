@@ -1,6 +1,12 @@
 # Duo Monetization — binary package
 
-Binary **2.12.0** supports **Unity 2022.3 LTS and later**. It adds the browser-approved automated setup command used by the per-game DuoPulse Markdown guide.
+Binary **2.13.0** supports **Unity 2022.3 LTS and later**. It adds the More Games component for same-studio cross promotion through DuoPulse.
+
+## Cross Promotion
+
+Open the game in DuoPulse and select **Cross Promotion**. Save the **Build Fallback** with the store links and icons to include in your next build. Publish the **Live Campaign** to update the active game list and choose Priority or Random.
+
+In Unity, use **Connect to DuoPulse** for each platform you ship. Add **DuoLabz > More Games** to a parent object in your menu and assign its child UI Buttons in display order. Each button needs an Image for its Target Graphic. You can assign a separate child panel with the heading and buttons under **Content** so the entire panel hides when there are no games to show. Set **Game Settings Environment** to match your test or release. The component uses the published list, then the last cached result or the bundled fallback when the network is unavailable. An explicit Off response hides all slots.
 
 Firebase App Check is optional for DuoPulse Production telemetry and progression uploads. Install it in **Manage SDKs**, then set up Google Play Integrity for Android and Apple App Attest for iOS. In DuoPulse, start with **Monitor** and verify real store builds before requiring proof. [Firebase App Check setup](https://firebase.google.com/docs/app-check/unity/default-providers)
 
