@@ -1,10 +1,10 @@
 {
-  "version": "2.13.0",
+  "version": "2.14.0",
   "unity": "2022.3.62f2",
   "sha256": {
-    "Editor/DuoLabz.Monetization.Binary.Installer.dll": "9f3bdeea3411c9aec5a35afcb18e1548929b4193ea7ee4d6b60aa63ac547fdcf",
+    "Editor/DuoLabz.Monetization.Binary.Installer.dll": "cf4edec81aa8dd68fac9062b6330ad6b1d36cd828732cdfc61de7c58c7683b58",
     "Editor/DuoLabz.Monetization.Binary.Installer.dll.meta": "d5f087a3696eb332126b31f1b22055e1370f01e37d2f7404f5b49d3a491508b9",
-    "Editor/DuoLabz.Monetization.Editor.dll": "2c7dd3e26ae59b404c57e64ede882c0a574b51dd7b3191884da045eb0706efba",
+    "Editor/DuoLabz.Monetization.Editor.dll": "e4b116fc48053e1b799aeed4da5d7b6fb01a1d5089ee44a0934ba6e36c086be9",
     "Editor/DuoLabz.Monetization.Editor.dll.meta": "72b76800f865433b549457d9f776947f11182494e52eae470c25461dd95672b2",
     "Editor.meta": "f9d7f8405e78801b7159a1bb0c63e4f1238cda953107ee7fdfdbf3585c86a1ce",
     "LICENSE.md": "efafc94157a679f3b294b3aeadbd163ca7a31cd4d1aa08dd4b04b36ed2836c6c",
@@ -14,11 +14,11 @@
     "Migration.meta": "cf4e94c3ad42241d48a0e5a4485443216801ee251579609fa442cb780a23aebb",
     "Native~/iOS/device/libDuoLocalReminders.a": "8c250a8e4b4d247b85360976efff853ce9050c664d629e50af66e97646db4a72",
     "Native~/iOS/simulator/libDuoLocalReminders.a": "e0d5deab289d8ddbbe21294cbf55b55600bf096c3187b0badcd20888e103ce69",
-    "README.md": "6263743e4cd5ed7ef41cdb7a2d9dd5d76004d59b390b19cd48c0306c1d39af1c",
+    "README.md": "080a996561d387538958d14d0ccf5caa753cf0e3de12be9658e3b3eef2a6d6c5",
     "README.md.meta": "c8ee5a06bd143d7ec25a4d5d29566ce57f0830ecfd4502ae06ab190b57b7e37b",
-    "Runtime/DuoLabz.Monetization.dll": "575778aba126365731041cb8f231ccc288ddc081135685bf0e44f27bb2887ed4",
+    "Runtime/DuoLabz.Monetization.dll": "2542e155af0143e967c8313bfe46de9b2b18a687e7a3925dbf087b08ac406a71",
     "Runtime/DuoLabz.Monetization.dll.meta": "1899437329f12195073ea2fa1a9132cb31b29453bf8e212155834e70d7f15084",
-    "Runtime/DuoLabz.Reminders.iOS.dll": "82d0616053a2404badf0051a03ea3ba35a05dc7ddcab8334586096b9abb122eb",
+    "Runtime/DuoLabz.Reminders.iOS.dll": "acd8653c6516a0b86482333e81c208fe335b6072c409e72101b17dc71a9cc2ae",
     "Runtime/DuoLabz.Reminders.iOS.dll.meta": "9132ec7e2e6b2191d5ff67b91e2c5d5cc476c194d2beb1278db3c96a08380f65",
     "Runtime/Plugins/Android/DuoLocalReminders.aar": "07c452a639ee647da1801691d8b8e1362247ea6758ca6d51dea6fb2d2e964264",
     "Runtime/Plugins/Android/DuoLocalReminders.aar.meta": "9bbd6b20e2a60f397aa6b47bd8bb0d7983fce56f84af2deeefb7fd0d80b64143",
@@ -29,7 +29,7 @@
     "Runtime.meta": "793622061014a7242eca3da0ad38254f1cdb77c9f5f220e584991f5942066ba4",
     "Samples~/Basic Integration/MonetizationGameplayExample.cs": "de2b376bb445cb1d922249bcbe6ace266e18dbd4e63229f327fac31fd4032ce5",
     "Samples~/Basic Integration/README.md": "76aa8bab0a3f0511a4cc5722c3c21108d9bcb3eb156e9e57b92c0b393c8d4098",
-    "package.json": "fd530c91cd8b6b6dbc80ae0a4d6c60db51e4f5e4b937b9e782c4ad243c78f30f",
+    "package.json": "6a044528ff7a66febeadbd7047fff73910be1ea9207ce1d4dafd87d8a8f503ac",
     "package.json.meta": "c9a4f1f149b6b6ae1f0c64ff62704a5fd17413a9612999fa4958d5daa6afc308",
     "release-manifest.json.meta": "3f19b0a8cc185cab02b5865fa0ffc81688b68ce4c63a3f6a71f0997fd44d4317"
   }

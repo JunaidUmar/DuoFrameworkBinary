@@ -1,12 +1,12 @@
 # Duo Monetization — binary package
 
-Binary **2.13.0** supports **Unity 2022.3 LTS and later**. It adds the More Games component for same-studio cross promotion through DuoPulse.
+Binary **2.14.0** supports **Unity 2022.3 LTS and later**. This release adds Unity setup sync alerts and lets More Games use existing menu buttons directly. Android and iOS physical-device verification for this update is pending.
 
 ## Cross Promotion
 
 Open the game in DuoPulse and select **Cross Promotion**. Save the **Build Fallback** with the store links and icons to include in your next build. Publish the **Live Campaign** to update the active game list and choose Priority or Random.
 
-In Unity, use **Connect to DuoPulse** for each platform you ship. Add **DuoLabz > More Games** to a parent object in your menu and assign its child UI Buttons in display order. Each button needs an Image for its Target Graphic. You can assign a separate child panel with the heading and buttons under **Content** so the entire panel hides when there are no games to show. Set **Game Settings Environment** to match your test or release. The component uses the published list, then the last cached result or the bundled fallback when the network is unavailable. An explicit Off response hides all slots.
+In Unity, use **Connect to DuoPulse** for each platform you ship. Add **DuoLabz > More Games** to an active menu object and assign your existing Unity UI Buttons in display order. Place and style the buttons in your own menu layout. Each button needs an Image for its Target Graphic. The component shows one button per eligible game and hides unused buttons. Set **Game Settings Environment** to match your test or release. The component uses the published list, then the last cached result or the bundled fallback when the network is unavailable. An explicit Off response hides all slots.
 
 Firebase App Check is optional for DuoPulse Production telemetry and progression uploads. Install it in **Manage SDKs**, then set up Google Play Integrity for Android and Apple App Attest for iOS. In DuoPulse, start with **Monitor** and verify real store builds before requiring proof. [Firebase App Check setup](https://firebase.google.com/docs/app-check/unity/default-providers)
 
@@ -54,6 +54,8 @@ while (FullScreenAdCoordinator.ActiveAdKind == FullScreenAdKind.AppOpen)
 ## Setup sync
 
 Set the Android package name or iOS bundle ID under Unity Player Settings. Select **Connect to DuoPulse** in the Tools menu or Setup Assistant. Use **Production** for live apps or **Staging** for test apps. Sign in, check the app and short approval check displayed in Unity, and approve in the browser. Unity fills in the Game ID and any available AdMob app ID, Firebase client file and fallback ad units. Review any replacements in Unity before applying. A valid telemetry key already in Unity is preserved. On a fresh project, a studio manager or super admin can enable key access for assigned developers in DuoPulse under **Application overview → Telemetry access**.
+
+After syncing with DuoPulse 1.17.0 or newer, the Unity Editor can check for changes that require another sync. Automatic checks are at least 15 minutes apart. Use **Check Now** in Setup Assistant for an immediate check. Unity shows an alert once per new revision. Development builds can continue with **Build Anyway**. Production builds stop when Unity confirms that the build platform needs a sync.
 
 ## Optional progression and funnels
 
