@@ -173,3 +173,11 @@ For an A/B test, the manager sets the regular parameter value for group A and a 
 For funnel reporting, publish a named test and enable DuoPulse Game Settings and server progression reporting in the same environment. Apply the settings at your usual safe transition. The first regular progression start reports the active group using the existing progression identity. Existing progression events from that point are eligible for the group comparison. In Player Funnels, open your existing funnel and select the named test.
 
 For the first test, publish `special_level_counter` as an integer and `level_order` as a string list in Development. Run a development build, activate the new version at the lobby, and verify both values. Check a disconnected restart and restore the preceding revision to verify the cache and rollback path.
+
+## DuoPulse branding and Development APKs
+
+Run **Connect to DuoPulse** for each mobile platform you ship. Review the title and launcher icon along with the platform's other setup values. Unity checks the synced Product Name and launcher icon before a build and looks for changes in DuoPulse when reachable. An offline build uses the last known sync. Update the icon in DuoPulse and sync again if the build is blocked.
+
+Turn on **Development Build** and choose an Android APK to test a project with incomplete DuoPulse, Firebase, or AdMob setup. Unity uses Google's sample AdMob app ID for the build if the app ID is missing and restores the project setting afterward. Other Android builds and iOS builds require synced branding.
+
+Existing Unity settings assets keep their saved progression and GameAnalytics choices on upgrade. For a new project, Manage SDKs preselects GameAnalytics for review and installation. Android Development APK generation and Android release blocking were tested in Unity. Physical-device acceptance and a native iOS build remain pending.
