@@ -1,6 +1,6 @@
 # Duo Monetization — binary package
 
-Binary **2.14.0** supports **Unity 2022.3 LTS and later**. This release adds Unity setup sync alerts and lets More Games use existing menu buttons directly. Android and iOS physical-device verification for this update is pending.
+Binary **2.16.1** supports **Unity 2022.3 LTS and later**. This release removes launcher icon syncing and adds a warning when a mobile build has no configured icon. Android and iOS physical-device verification for this update is pending.
 
 ## Cross Promotion
 
@@ -178,8 +178,8 @@ For the first test, publish `special_level_counter` as an integer and `level_ord
 
 ## DuoPulse branding and Development APKs
 
-Run **Connect to DuoPulse** for each mobile platform you ship. Review the title and launcher icon along with the platform's other setup values. Unity checks the synced Product Name and launcher icon before a build and looks for changes in DuoPulse when reachable. An offline build uses the last known sync. Update the icon in DuoPulse and sync again if the build is blocked.
+Run **Connect to DuoPulse** for each mobile platform you ship. Review the title and the platform's other setup values. Unity checks the synced Product Name before a build and looks for changes in DuoPulse when reachable. An offline build uses the last known sync. Set the launcher icon in Unity Player Settings. If it is missing, choose Build Anyway or Cancel Build when prompted.
 
-Turn on **Development Build** and choose an Android APK to test a project with incomplete DuoPulse, Firebase, or AdMob setup. Unity uses Google's sample AdMob app ID for the build if the app ID is missing and restores the project setting afterward. Other Android builds and iOS builds require synced branding.
+Turn on **Development Build** and choose an Android APK to test a project with incomplete DuoPulse, Firebase, or AdMob setup. Unity uses Google's sample AdMob app ID for the build if the app ID is missing and restores the project setting afterward. Other Android builds and iOS builds require the synced product name.
 
 Existing Unity settings assets keep their saved progression and GameAnalytics choices on upgrade. For a new project, Manage SDKs preselects GameAnalytics for review and installation. Android Development APK generation and Android release blocking were tested in Unity. Physical-device acceptance and a native iOS build remain pending.
