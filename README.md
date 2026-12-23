@@ -1,6 +1,6 @@
 # Duo Monetization — binary package
 
-Binary **2.16.1** supports **Unity 2022.3 LTS and later**. This release removes launcher icon syncing and adds a warning when a mobile build has no configured icon. Android and iOS physical-device verification for this update is pending.
+Binary **2.16.2** supports **Unity 2022.3 LTS and later**. This release displays the missing-icon confirmation before starting Build or Build and Run. It also activates Unity’s External Dependency Manager when installed Firebase 14 or later requires it. Android and iOS physical-device verification for this update is pending.
 
 ## Cross Promotion
 
@@ -18,7 +18,7 @@ The installer configures the narrow AdMob OpenUPM registry when needed, download
 
 Temporary `.part` files and imported/cancelled GameAnalytics `.unitypackage` downloads are removed automatically. **Referenced Firebase/Dependency Manager `.tgz` files are not disposable installers:** they stay in `Packages/DuoSdkArchives`. Commit that folder with `Packages/manifest.json` and `Packages/packages-lock.json` so teammates can resolve the same dependencies. **Clean unused setup files** removes only unchanged archives downloaded by Duo that no manifest, lock file or rollback backup references. Backups and user-owned files are preserved.
 
-The recommended SDKs are AdMob **11.7.0**, Firebase **14.3.0** (App, Analytics, Remote Config, Crashlytics and App Check), Unity External Dependency Manager **2.2.0**, Google EDM4U **1.2.190** for Firebase's UPM dependency, and optional GameAnalytics **8.4.0**. Firebase 14 needs Android API 24 or later and the active Unity dependency manager for Swift Package Manager on iOS. When Unity prompts you to select a resolver, choose Unity’s EDM.
+The recommended SDKs are AdMob **11.7.0**, Firebase **14.3.0** (App, Analytics, Remote Config, Crashlytics and App Check), Unity External Dependency Manager **2.2.0**, Google EDM4U **1.2.190** for Firebase's UPM dependency, and optional GameAnalytics **8.4.0**. Firebase 14 needs Android API 24 or later and the active Unity dependency manager for Swift Package Manager on iOS. Duo activates Unity’s installed compatible EDM when needed. If automatic activation cannot complete, use **Activate Unity EDM** in Manage SDKs and allow compilation to finish.
 
 Previous stable versions remain supported, including AdMob **11.4.0**, Firebase **13.16.0**, Google EDM4U **1.2.186** for Firebase 13, and GameAnalytics **8.3.0**. All Firebase components in the project must match. Select **Replace already-installed SDK versions with the recommended selection** to upgrade and review all changes before installation.
 
