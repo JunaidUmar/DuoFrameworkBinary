@@ -1,6 +1,6 @@
 # Duo Monetization — binary package
 
-Binary **2.16.2** supports **Unity 2022.3 LTS and later**. This release displays the missing-icon confirmation before starting Build or Build and Run. It also activates Unity’s External Dependency Manager when installed Firebase 14 or later requires it. Android and iOS physical-device verification for this update is pending.
+Binary **2.17.0** adds a private local notification test for Android and iOS. In DuoPulse, open Local Notifications for the game and the environment used by your build. Choose Test notification, select the platform and a 30- or 60-second delay, then create a test link. Open the link on the phone with the updated game, allow notifications and press Home after scheduling. Each link works once and expires in ten minutes. Physical Android and iPhone delivery checks are pending.
 
 ## Cross Promotion
 

@@ -51,6 +51,10 @@
     {
       "guid": "c1bc79970a5e4f43b49c2706d5b20b32",
       "type": "DuoLabz.Monetization.DuoProgressionManager"
+    },
+    {
+      "guid": "3513931f803b447b9e55aec3c01bd566",
+      "type": "DuoLabz.Monetization.DuoReminderTest"
     }
   ]
 }
